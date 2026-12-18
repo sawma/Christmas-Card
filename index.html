@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="lus">
+<head>
+<meta charset="utf-8">
+<title>Krismas Chibai</title>
+<meta name="claude:search" content="A clickable Christmas ecard in Mizo. Tap the red candy-cane envelope and a folded Christmas card slides out. Tap the baubles and stars on the cover tree, then open the card like a book: a decorated left page and a right page where you write your own To, From and wish message, then share it. Deep green and red Christmas look.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#0e3b2c;--bg2:#1b6a4c;--gold:#f2c14e;--paper:#fff8e7;--ink:#4a1018;--green:#2f7d5b;--red:#b3232f;--W:min(170px,calc((100vw - 40px) / 2));
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root{--bg:#0a2a20;--bg2:#145239}}
+:root:not([data-theme="light"]){color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;
+background:radial-gradient(circle at 50% 0,var(--bg2),var(--bg) 70%);color:var(--paper);
+font-family:Georgia,"Times New Roman",serif;overflow-x:hidden}
+.snow{position:fixed;inset:0;pointer-events:none}
+.snow i{position:absolute;top:-10px;border-radius:50%;background:#fff;opacity:.75;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh)}}
+.stage{width:100%;max-width:340px;position:relative;z-index:1}
+.eb,.ef,.etxt,.hit{position:absolute;left:0;right:0}
+.eb,.ef{top:calc(50% - 100px);height:200px;transition:transform .9s ease-in,opacity .9s ease-in}
+.eb{background:repeating-linear-gradient(45deg,#fff 0 10px,#c42c39 10px 20px);border-radius:6px;box-shadow:0 14px 30px #0007;z-index:0}
+.ebi{position:absolute;inset:7px;background:#9c1d29;border-radius:3px}
+.flap{position:absolute;left:7px;right:7px;top:7px;height:104px;background:#7f1520;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .5s}
+.ef{background:#c42c39;clip-path:polygon(0 35%,50% 62%,100% 35%,100% 100%,0 100%);z-index:2}
+.ef::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(45deg,#fff 0 10px,#c42c39 10px 20px);clip-path:polygon(0 100%,0 96%,100% 96%,100% 100%)}
+.seal{position:absolute;left:50%;top:calc(50% - 4px);margin-left:-22px;width:44px;height:44px;border-radius:50%;background:var(--gold);border:3px solid #fff3c4;display:grid;place-items:center;font-size:22px;box-shadow:0 3px 8px #0006;z-index:3;transition:opacity .3s}
+.etxt{top:calc(50% + 116px);margin:0;font-size:20px;text-align:center;z-index:3;transition:opacity .4s}
+.hit{top:calc(50% - 100px);height:240px;z-index:4;background:none;border:0;cursor:pointer}
+.stage.open .eb,.stage.open .ef{transform:translateY(150px);opacity:0}
+.stage.open .seal,.stage.open .etxt{opacity:0}
+.stage.gone .eb,.stage.gone .ef,.stage.gone .seal,.stage.gone .etxt{visibility:hidden}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+/* card: closed = one panel; open = two pages */
+.card{position:relative;z-index:1;visibility:hidden;width:var(--W);height:400px;margin:0 auto;perspective:1400px;transition:translate 1s ease-in-out}
+.card.show{visibility:visible;animation:out 1.7s both}
+.card.open{translate:calc(var(--W) / 2) 0}
+@keyframes out{
+0%{transform:translateY(14px) scale(.38);animation-timing-function:cubic-bezier(.3,.7,.3,1)}
+38%{transform:translateY(-150px) scale(.5);animation-timing-function:cubic-bezier(.3,.8,.3,1)}
+100%{transform:none}}
+.inside,.cf,.cb{position:absolute;inset:0;border-radius:4px 10px 10px 4px}
+.inside{background:var(--paper);color:var(--ink);box-shadow:0 16px 40px #0008;padding:16px 14px;visibility:hidden;display:flex;flex-direction:column}
+.card.open .inside{visibility:visible}
+.inside::before,.cb::before{content:"";position:absolute;inset:6px;border:2px dashed #d9b45a;border-radius:6px;pointer-events:none}
+.row{display:flex;align-items:baseline;gap:6px;font-size:14px}
+.row label{white-space:nowrap}
+.inside input,.inside textarea{font:italic 16px/1.35 Georgia,serif;color:#7a1620;background:transparent;border:0;border-bottom:1.5px solid #c9b88a;border-radius:0;padding:4px 2px;width:100%;min-width:0}
+.inside textarea{flex:1;resize:none;margin:10px 0;border:1.5px solid #e2d3a8;border-radius:6px;padding:8px;background:#fffdf4}
+.btn{font:inherit;font-size:14px;background:var(--red);color:#fff;border:0;border-radius:999px;padding:10px 20px;cursor:pointer;margin:8px auto 0;display:block}
+.btn:active{transform:scale(.97)}
+.note{min-height:30px;font-size:11px;margin:4px 0 0;text-align:center;line-height:1.3}
+.cover{position:absolute;inset:0;transform-origin:left center;transform-style:preserve-3d;transition:transform 1.1s ease-in-out}
+.card.open .cover{transform:rotateY(-180deg);pointer-events:none}
+.cf,.cb{backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.cf{background:linear-gradient(160deg,#b3232f,#8a1621);box-shadow:0 16px 40px #0008;text-align:center;padding:16px 8px 12px;color:var(--gold)}
+.cf::before{content:"";position:absolute;inset:6px;border:2px solid var(--gold);border-radius:5px;pointer-events:none}
+.cf h1{font-size:23px;margin:6px 0 0;line-height:1.1;position:relative}
+.cb{transform:rotateY(180deg);background:var(--paper);color:var(--ink);box-shadow:0 16px 40px #0008;text-align:center;padding:20px 12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;border-radius:10px 4px 4px 10px}
+.cb .big{font-size:44px;line-height:1}
+.cb p{margin:0;font-size:17px;font-style:italic;color:#7a1620;line-height:1.5}
+.cb .row2{font-size:26px;letter-spacing:6px}
+.treebox{position:relative;width:150px;height:158px;margin:8px auto 0}
+.tree{position:absolute;left:0;top:0;width:200px;height:210px;transform:scale(.75);transform-origin:0 0}
+.tree .tier{position:absolute;left:50%;transform:translateX(-50%);width:0;height:0;border-left:var(--w) solid transparent;border-right:var(--w) solid transparent;border-bottom:var(--h) solid var(--green)}
+.tree .trunk{position:absolute;left:50%;bottom:0;width:26px;height:26px;margin-left:-13px;background:#6b4423}
+.star{position:absolute;left:50%;top:-6px;margin-left:-16px;font-size:32px;background:none;border:0;cursor:pointer;filter:grayscale(1) brightness(.8);transition:.3s;padding:0}
+.star.on{filter:none;transform:scale(1.25) rotate(20deg);text-shadow:0 0 16px var(--gold)}
+.bulb{position:absolute;width:20px;height:20px;border-radius:50%;border:0;padding:0;cursor:pointer;background:#9aa;transition:.25s}
+.bulb.on{background:var(--c);box-shadow:0 0 12px 4px var(--c);transform:scale(1.2)}
+.bulb.sp{border-radius:0;width:26px;height:26px;clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
+.bulb.sp.on{box-shadow:none;transform:scale(1.3) rotate(15deg)}
+.hint{font-size:11px;margin:6px 0;color:#f7dc9a;position:relative}
+.cto{position:relative;text-align:left;padding:0 12px;margin:0 0 8px}
+.cto label{display:block;font-size:14px;color:var(--gold)}
+.cto input{font:italic 16px/1.3 Georgia,serif;color:var(--paper);background:transparent;border:0;border-bottom:1.5px solid var(--gold);border-radius:0;width:100%;min-width:0;padding:2px 2px}
+.cto input:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.open-btn{font:inherit;font-size:14px;background:var(--gold);color:#5a0f18;border:0;border-radius:999px;padding:9px 14px;cursor:pointer;position:relative}
+.pay{position:fixed;inset:0;background:#000b;display:none;align-items:center;justify-content:center;padding:20px;z-index:20}
+.pay.show{display:flex}
+.pay>div{background:var(--paper);color:var(--ink);border-radius:12px;padding:20px;max-width:340px;width:100%;text-align:center}
+.pay h2{margin:0 0 6px}
+.pay input{width:100%;font:14px Georgia,serif;padding:9px;margin:10px 0;border:1.5px solid #c9b88a;border-radius:6px;color:#333;background:#fff}
+.pay .btn{display:inline-block;margin:4px}
+@media (prefers-reduced-motion:reduce){.snow{display:none}*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="snow" id="snow" aria-hidden="true"></div>
+<main class="stage" id="stage">
+  <div class="eb" aria-hidden="true"><div class="ebi"></div><div class="flap" id="flap"></div></div>
+
+  <section class="card" id="card">
+    <div class="inside">
+      <div class="row"><label for="to">To:</label><input id="to" type="text" maxlength="40" autocomplete="off" placeholder="I thian hming"></div>
+      <textarea id="wish" maxlength="400" aria-label="Wish thu">Krismas hi lawmna leh hmangaihna nen i hmang ang che. Kum thar hi malsawmna tam tak nen a lo thleng rawh se.</textarea>
+      <div class="row"><label for="from">From:</label><input id="from" type="text" maxlength="40" autocomplete="off" placeholder="Ka hming"></div>
+      <button class="btn" id="share">Thawn rawh</button>
+      <p class="note" id="note" role="status"></p>
+    </div>
+    <div class="cover" id="cover">
+      <div class="cb" aria-hidden="true">
+        <div class="big">🎁</div>
+        <p>Lawmna,<br>Remna leh<br>Hmangaihna</p>
+        <div class="row2">❄️🔔❄️</div>
+      </div>
+      <div class="cf">
+        <h1>Krismas Chibai!</h1>
+        <div class="treebox"><div class="tree" id="tree">
+          <button class="star" id="star" aria-label="Arsi hi hmet rawh">⭐</button>
+          <div class="tier" style="--w:40px;--h:70px;top:34px"></div>
+          <div class="tier" style="--w:58px;--h:80px;top:74px"></div>
+          <div class="tier" style="--w:76px;--h:90px;top:114px"></div>
+          <div class="trunk"></div>
+        </div></div>
+        <p class="hint">Thil bial leh arsi hi hmet rawh</p>
+        <div class="cto"><label for="coverTo">To,</label><input id="coverTo" type="text" maxlength="40" autocomplete="off"></div>
+        <button class="open-btn" id="openCard">Card hawng rawh</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="ef" aria-hidden="true"></div>
+  <div class="seal" aria-hidden="true">🎄</div>
+  <p class="etxt" aria-hidden="true">Hawng turin hmet rawh</p>
+  <button class="hit" id="env" aria-label="Envelope hi hawng rawh"></button>
+</main>
+<div class="pay" id="pay" role="dialog" aria-modal="true" aria-labelledby="payh">
+  <div>
+    <h2 id="payh">Card a ready tawh! 🎉</h2>
+    <p>Hei link hi i thian hnenah thawn rawh:</p>
+    <input id="link" readonly aria-label="Card link">
+    <button class="btn" id="copy">Link copy</button>
+    <button class="btn" id="wa">WhatsApp</button>
+    <p class="note" id="pnote" role="status"></p>
+  </div>
+</div>
+<script>
+(function(){
+  var snow=document.getElementById('snow');
+  for(var i=0;i<28;i++){var s=document.createElement('i');
+    s.style.left=(Math.random()*100)+'%';
+    s.style.animationDuration=(6+Math.random()*8)+'s';
+    s.style.animationDelay=(-Math.random()*10)+'s';
+    var z=3+Math.random()*5;s.style.width=s.style.height=z+'px';snow.appendChild(s);}
+
+  var stage=document.getElementById('stage'),env=document.getElementById('env'),card=document.getElementById('card');
+  env.addEventListener('click',function(){
+    env.style.display='none';
+    document.getElementById('flap').style.transform='rotateX(180deg)';
+    setTimeout(function(){card.classList.add('show');},500);
+    setTimeout(function(){stage.classList.add('open');},1200);
+    setTimeout(function(){stage.classList.add('gone');},2300);
+  });
+  document.getElementById('openCard').addEventListener('click',function(){card.classList.add('open');});
+  var coverTo=document.getElementById('coverTo'),innerTo=document.getElementById('to');
+  coverTo.addEventListener('input',function(){innerTo.value=coverTo.value;});
+  innerTo.addEventListener('input',function(){coverTo.value=innerTo.value;});
+
+  var tree=document.getElementById('tree');
+  var colors=['#ff5a5a','#ffd23f','#5ad1ff','#ff8ae2','#7dff8a'];
+  var spots=[[92,92],[84,112],[100,126],[70,150],[112,156],[132,150],[62,176],[90,174],[150,178],[40,180],[114,178]];
+  spots.forEach(function(p,i){
+    var b=document.createElement('button');b.className='bulb'+(i%3===2?' sp':'');
+    b.style.left=p[0]+'px';b.style.top=p[1]+'px';
+    b.style.setProperty('--c',colors[i%colors.length]);
+    b.setAttribute('aria-label',i%3===2?'Arsi':'Thil bial');
+    b.addEventListener('click',function(){b.classList.toggle('on');});
+    tree.appendChild(b);
+  });
+  var star=document.getElementById('star');
+  star.addEventListener('click',function(){
+    star.classList.toggle('on');
+    var on=star.classList.contains('on');
+    tree.querySelectorAll('.bulb').forEach(function(b){b.classList.toggle('on',on);});
+  });
+
+  var CONFIG={price:'₹29',payUrl:'https://rzp.io/l/YOUR-LINK'};
+  var note=document.getElementById('note'),shareBtn=document.getElementById('share'),
+      wishEl=document.getElementById('wish'),fromEl=document.getElementById('from'),
+      pay=document.getElementById('pay'),linkEl=document.getElementById('link'),pnote=document.getElementById('pnote');
+  var q=new URLSearchParams(location.search);
+  var recipient=q.has('m')||q.has('to')||q.has('from');
+  function mk(d){return location.origin+location.pathname+'?to='+encodeURIComponent(d.to)+'&m='+encodeURIComponent(d.m)+'&from='+encodeURIComponent(d.from);}
+  function showPay(d){linkEl.value=mk(d);pay.classList.add('show');}
+  if(recipient){
+    innerTo.value=q.get('to')||'';coverTo.value=innerTo.value;
+    if(q.get('m'))wishEl.value=q.get('m');
+    fromEl.value=q.get('from')||'';
+    [innerTo,coverTo,wishEl,fromEl].forEach(function(e){e.readOnly=true;});
+    shareBtn.style.display='none';
+  }else{
+    shareBtn.textContent='Thawn · '+CONFIG.price;
+    if(q.get('paid')==='1'){
+      try{var d0=JSON.parse(localStorage.getItem('krismasDraft')||'null');if(d0)showPay(d0);}catch(e){}
+    }
+  }
+  shareBtn.addEventListener('click',function(){
+    var d={to:innerTo.value.trim(),m:wishEl.value.trim(),from:fromEl.value.trim()};
+    if(!d.m){note.textContent='Wish thu ziak rawh.';return;}
+    try{localStorage.setItem('krismasDraft',JSON.stringify(d));}catch(e){}
+    if(CONFIG.payUrl.indexOf('YOUR-LINK')>-1){showPay(d);return;}
+    location.href=CONFIG.payUrl;
+  });
+  document.getElementById('copy').addEventListener('click',function(){
+    function ok(){pnote.textContent='Copy a ni tawh!';}
+    try{navigator.clipboard.writeText(linkEl.value).then(ok,function(){linkEl.select();pnote.textContent='Link hi hmet la copy rawh.';});}
+    catch(e){linkEl.select();pnote.textContent='Link hi hmet la copy rawh.';}
+  });
+  document.getElementById('wa').addEventListener('click',function(){
+    window.open('https://wa.me/?text='+encodeURIComponent('🎄 Krismas Chibai! Ecard hi hawng rawh: '+linkEl.value),'_blank');
+  });
+})();
+</script>
+</body>
+</html>
